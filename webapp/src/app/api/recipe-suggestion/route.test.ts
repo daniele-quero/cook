@@ -174,19 +174,23 @@ describe("POST /api/recipe-suggestion", () => {
     expect((await response.json()).status).toBe("rejected");
   });
 
-  it("accepts the suggestion but does not persist when GITHUB_CONTENT_PAT/REPO are not configured", async () => {
+  it.each([
+    ["both settings", "", ""],
+    ["the token", "", "daniele-quero/cook"],
+    ["the repository", "gh-pat", ""],
+  ])("returns 503 instead of accepting when %s is missing", async (_missing, pat, repo) => {
     vi.stubEnv("AI_GATEWAY_URL", "https://gateway.example");
     vi.stubEnv("AI_GATEWAY_TOKEN", "token");
-    vi.stubEnv("GITHUB_CONTENT_PAT", "");
-    vi.stubEnv("GITHUB_CONTENT_REPO", "");
+    vi.stubEnv("GITHUB_CONTENT_PAT", pat);
+    vi.stubEnv("GITHUB_CONTENT_REPO", repo);
 
     const fetchMock = vi.fn().mockResolvedValue(gatewayResponse(guardrailOutput()));
     vi.stubGlobal("fetch", fetchMock);
 
     const response = await POST(makeRequest({ message: "Una torta salata con zucchine e feta" }));
 
-    expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ status: "accepted" });
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: "Il salvataggio delle proposte non è configurato sul server." });
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
@@ -233,27 +237,47 @@ describe("POST /api/recipe-suggestion", () => {
     expect(prBody.body).toContain("<!-- danio-recipe-suggestion:id=");
   });
 
-  it("forces has_pii_risk via the deterministic backstop even if the model says false", async () => {
+  it.each([
+    "Una ricetta di famiglia, contatto: esempio@example.com",
+    "Una ricetta di famiglia, contatto: 1234567890",
+  ])("rejects detected personal data before contacting the gateway: %s", async (message) => {
     vi.stubEnv("AI_GATEWAY_URL", "https://gateway.example");
     vi.stubEnv("AI_GATEWAY_TOKEN", "token");
     vi.stubEnv("GITHUB_CONTENT_PAT", "gh-pat");
     vi.stubEnv("GITHUB_CONTENT_REPO", "daniele-quero/cook");
 
-    const modelOutput = guardrailOutput({ has_pii_risk: false });
-    const fetchMock = makeRoutedFetchMock({ modelOutput });
+    const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
 
-    const message = "Ricetta di famiglia, scrivetemi a mario.rossi@example.com per i dettagli.";
     const response = await POST(makeRequest({ message }));
 
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ status: "accepted" });
+    expect(await response.json()).toEqual({
+      status: "rejected",
+      reason: "La proposta sembra contenere dati personali o riservati. Rimuovili e riprova.",
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
 
-    const [, writeInit] = fetchMock.mock.calls[4];
-    const sentGithubBody = JSON.parse((writeInit as RequestInit).body as string);
-    const decodedPayload = JSON.parse(Buffer.from(sentGithubBody.content, "base64").toString("utf-8"));
-    expect(decodedPayload.has_pii_risk).toBe(true);
-    expect(decodedPayload.user_request).toBe(message);
+  it("rejects personal data flagged by the model without publishing the text", async () => {
+    vi.stubEnv("AI_GATEWAY_URL", "https://gateway.example");
+    vi.stubEnv("AI_GATEWAY_TOKEN", "token");
+    vi.stubEnv("GITHUB_CONTENT_PAT", "gh-pat");
+    vi.stubEnv("GITHUB_CONTENT_REPO", "daniele-quero/cook");
+
+    const fetchMock = makeRoutedFetchMock({
+      modelOutput: guardrailOutput({ has_pii_risk: true, redaction_notes: "Possibili dati personali" }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await POST(makeRequest({ message: "Una ricetta con informazioni riservate" }));
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      status: "rejected",
+      reason: "La proposta sembra contenere dati personali o riservati. Rimuovili e riprova.",
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("returns 502 and does not expose branch/PR details when GitHub persistence fails", async () => {

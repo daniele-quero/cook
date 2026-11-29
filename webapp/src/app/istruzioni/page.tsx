@@ -234,19 +234,19 @@ export default function IstruzioniPage() {
         barra laterale su desktop e nel menu a tendina su mobile, non più tra i link di metodologia. Da lì apri una
         pagina dedicata dove puoi descrivere liberamente un&apos;idea di ricetta: un piatto, un ingrediente o una
         tecnica che vorresti vedere pubblicata. Non è una generazione immediata: il testo viene prima verificato da un
-        guardrail automatico che controlla solo se descrive davvero un&apos;idea di cucina pertinente.
+        guardrail automatico che controlla la pertinenza culinaria e segnala possibili dati personali.
       </p>
       <p>
         Se il testo supera il controllo, viene salvato integralmente, così come lo scrivi, in una cartella dedicata del
         repository pubblico di Danio Cooks su GitHub, per essere valutato manualmente dal team e, se ritenuto adatto,
-        trasformato in una nuova ricetta pubblicata. Se il testo non viene riconosciuto come un&apos;idea di ricetta
-        (ad esempio perché fuori tema), non viene salvato da nessuna parte e ricevi subito un messaggio che te lo
-        spiega.
+        trasformato in una nuova ricetta pubblicata. Se il testo è fuori tema o i controlli rilevano dati personali,
+        non viene scritto nel repository e ricevi un messaggio. Se il salvataggio non riesce, viene mostrato un errore
+        e puoi riprovare.
       </p>
       <p>
         Prima di poter inviare la proposta devi leggere e accettare un avviso dedicato, distinto dal consenso della
         chat: qui il testo non è riassunto né anonimizzato, quindi non va usato per inserire dati personali, sanitari o
-        riservati.
+        riservati. I controlli automatici possono non individuare tutti i dati personali.
       </p>
 
       <h2 id="pulsanti-utili-e-trigger">Pulsanti utili e trigger</h2>

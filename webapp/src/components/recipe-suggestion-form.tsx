@@ -18,7 +18,7 @@ type RecipeSuggestionResponse = {
   error?: unknown;
 };
 
-const GENERIC_ERROR_MESSAGE = "Non e' stato possibile inviare la proposta. Riprova piu tardi.";
+const GENERIC_ERROR_MESSAGE = "Non è stato possibile inviare la proposta. Riprova più tardi.";
 
 function readResultMessage(json: RecipeSuggestionResponse | null): { status: SubmissionStatus; message: string | null } {
   if (json?.status === "accepted") {
@@ -27,7 +27,7 @@ function readResultMessage(json: RecipeSuggestionResponse | null): { status: Sub
   if (json?.status === "rejected") {
     return {
       status: "rejected",
-      message: typeof json.reason === "string" && json.reason.trim() ? json.reason : "Il testo non e' stato accettato.",
+      message: typeof json.reason === "string" && json.reason.trim() ? json.reason : "Il testo non è stato accettato.",
     };
   }
   return {
@@ -66,7 +66,7 @@ export function RecipeSuggestionForm() {
       if (outcome.status === "accepted") setMessage("");
     } catch {
       setStatus("error");
-      setResultMessage("Non e' stato possibile contattare il server. Controlla la connessione e riprova.");
+      setResultMessage("Non è stato possibile contattare il server. Controlla la connessione e riprova.");
     }
   }
 
@@ -88,12 +88,13 @@ export function RecipeSuggestionForm() {
 
       <div className="recipe-suggestion-consent">
         <p>
-          Se il testo supera la verifica automatica, verra salvato <strong>integralmente</strong>, cosi come lo scrivi,
+          Se il testo supera la verifica automatica, verrà salvato <strong>integralmente</strong>, così come lo scrivi,
           in una cartella dedicata del repository pubblico di Danio Cooks su GitHub, per essere valutato manualmente
-          dal team. Non viene riassunto ne anonimizzato.
+          dal team. Non viene riassunto né anonimizzato.
         </p>
         <p>
-          Non inserire dati personali, sanitari o riservati: il testo e potenzialmente visibile a chiunque. Leggi l&apos;
+          Non inserire dati personali, sanitari o riservati: il testo è potenzialmente visibile a chiunque. Il controllo
+          automatico rifiuta i dati personali che rileva, ma potrebbe non individuarli tutti. Leggi l&apos;
           <Tooltip content="Consulta l'informativa sul trattamento del testo delle proposte di ricetta.">
             <Link href="/privacy#suggerimenti-per-nuove-ricette">informativa privacy</Link>
           </Tooltip>
@@ -106,7 +107,7 @@ export function RecipeSuggestionForm() {
             onChange={(event) => setHasConsented(event.target.checked)}
             disabled={isSubmitting}
           />
-          Ho letto e accetto: se la proposta viene accettata, il testo integrale verra salvato in un repository
+          Ho letto e accetto: se la proposta viene accettata, il testo integrale verrà salvato in un repository
           pubblico per revisione umana.
         </label>
       </div>
@@ -114,7 +115,7 @@ export function RecipeSuggestionForm() {
       {status === "accepted" && (
         <p className="recipe-suggestion-status recipe-suggestion-status-accepted" role="status">
           <CheckCircle2 size={18} aria-hidden="true" />
-          <span>La tua proposta e stata accettata ed e stata inviata al team per una revisione. Potrebbe diventare una nuova ricetta pubblicata, dopo una valutazione manuale.</span>
+          <span>La tua proposta è stata accettata ed è stata inviata al team per una revisione. Potrebbe diventare una nuova ricetta pubblicata, dopo una valutazione manuale.</span>
         </p>
       )}
       {status === "rejected" && (

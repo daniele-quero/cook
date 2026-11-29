@@ -107,6 +107,26 @@ test("rejected submission shows the canonical reason returned by the backend", a
   await expect(status).toContainText(reason);
 });
 
+test("a failed save shows an error and keeps the proposed text", async ({ page }) => {
+  await page.route("**/api/recipe-suggestion", async (route) => {
+    await route.fulfill({
+      status: 503,
+      contentType: "application/json",
+      body: JSON.stringify({ error: "Il salvataggio delle proposte non è configurato sul server." }),
+    });
+  });
+
+  const message = "Una torta salata con zucchine e feta";
+  await page.goto("/suggerisci-ricetta");
+  await page.locator("#recipe-suggestion-input").fill(message);
+  await page.locator(".recipe-suggestion-consent-check input[type='checkbox']").check();
+  await page.getByRole("button", { name: "Invia la proposta" }).click();
+
+  await expect(page.getByRole("alert")).toContainText("Il salvataggio delle proposte non è configurato sul server.");
+  await expect(page.locator(".recipe-suggestion-status-accepted")).toHaveCount(0);
+  await expect(page.locator("#recipe-suggestion-input")).toHaveValue(message);
+});
+
 test("real submission against an unconfigured gateway surfaces the server's 503 error message", async ({ page }) => {
   // Nessun mock: colpisce davvero /api/recipe-suggestion. In questo ambiente di test
   // AI_GATEWAY_URL/AI_GATEWAY_TOKEN non sono configurate, quindi la route risponde 503

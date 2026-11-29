@@ -31,14 +31,14 @@ export default function SuggerisciRicettaPage() {
           <p>
             Hai in mente un piatto, un ingrediente o una tecnica che non trovi ancora nel ricettario? Descrivilo qui
             sotto con parole tue. Non otterrai una ricetta generata al momento: il testo viene prima verificato da un
-            guardrail automatico che controlla solo se descrive davvero un&apos;idea di cucina, e se supera il
-            controllo viene salvato per essere valutato manualmente dal team, che potra trasformarlo in una nuova
+            guardrail automatico che ne verifica la pertinenza e segnala eventuali dati personali. Se supera i
+            controlli, viene salvato per essere valutato manualmente dal team, che potrà trasformarlo in una nuova
             ricetta pubblicata su Danio Cooks.
           </p>
           <p>
-            Se il testo non viene riconosciuto come un&apos;idea di ricetta (ad esempio perche fuori tema o non
-            pertinente), non viene salvato da nessuna parte: ricevi subito un messaggio che te lo spiega e puoi
-            riprovare.
+            Se il testo è fuori tema o contiene dati personali rilevati dai controlli, non viene scritto nel
+            repository: ricevi un messaggio e puoi riprovare. I controlli non individuano necessariamente tutti i dati
+            personali, quindi non inserirli nella proposta.
           </p>
           <RecipeSuggestionForm />
         </article>
