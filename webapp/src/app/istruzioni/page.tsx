@@ -11,6 +11,7 @@ const instructionsSections = [
   { title: "Guide e approfondimenti", slug: "guide-e-approfondimenti" },
   { title: "Chat AI e consenso", slug: "chat-ai-e-consenso" },
   { title: "Salvare manualmente la sessione chat", slug: "salvare-manualmente-la-sessione-chat" },
+  { title: "Proponi una ricetta", slug: "proponi-una-ricetta" },
   { title: "Pulsanti utili e trigger", slug: "pulsanti-utili-e-trigger" },
   { title: "Privacy, condivisione dati e supporto", slug: "privacy-condivisione-dati-e-supporto" },
 ];
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function IstruzioniPage() {
   return (
-    <LegalPage eyebrow="Supporto" title="Istruzioni" updatedAt="27 ottobre 2026">
+    <LegalPage eyebrow="Supporto" title="Istruzioni" updatedAt="29 novembre 2026">
       <p>
         Questa pagina raccoglie il manuale pratico di Danio Cooks: come muoversi tra le pagine, usare il ricettario,
         leggere le ricette, sfruttare la ricerca e i tag, interagire con la chat AI e gestire i dati personali in modo
@@ -225,6 +226,26 @@ export default function IstruzioniPage() {
         Se il salvataggio incontra un errore reale, la chat lo segnala e puoi premere di nuovo il pulsante per riprovare.
         Anche se scegli di non usare il pulsante manuale, il salvataggio automatico della sessione alla chiusura della chat
         resta disponibile quando la condivisione è attiva.
+      </p>
+
+      <h2 id="proponi-una-ricetta">Proponi una ricetta</h2>
+      <p>
+        Dal link “Proponi una ricetta” nella navigazione (sezione Metodologia, su desktop e nel menu mobile) apri una
+        pagina dedicata dove puoi descrivere liberamente un&apos;idea di ricetta: un piatto, un ingrediente o una
+        tecnica che vorresti vedere pubblicata. Non è una generazione immediata: il testo viene prima verificato da un
+        guardrail automatico che controlla solo se descrive davvero un&apos;idea di cucina pertinente.
+      </p>
+      <p>
+        Se il testo supera il controllo, viene salvato integralmente, così come lo scrivi, in una cartella dedicata del
+        repository pubblico di Danio Cooks su GitHub, per essere valutato manualmente dal team e, se ritenuto adatto,
+        trasformato in una nuova ricetta pubblicata. Se il testo non viene riconosciuto come un&apos;idea di ricetta
+        (ad esempio perché fuori tema), non viene salvato da nessuna parte e ricevi subito un messaggio che te lo
+        spiega.
+      </p>
+      <p>
+        Prima di poter inviare la proposta devi leggere e accettare un avviso dedicato, distinto dal consenso della
+        chat: qui il testo non è riassunto né anonimizzato, quindi non va usato per inserire dati personali, sanitari o
+        riservati.
       </p>
 
       <h2 id="pulsanti-utili-e-trigger">Pulsanti utili e trigger</h2>
