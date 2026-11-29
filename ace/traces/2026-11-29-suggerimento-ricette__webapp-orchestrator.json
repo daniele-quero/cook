@@ -1,0 +1,46 @@
+{
+  "task_id": "2026-11-29-suggerimento-ricette",
+  "agent": "webapp-orchestrator",
+  "started_at": "2026-11-29T09:50:01Z",
+  "ended_at": "2026-11-29T21:24:14Z",
+  "request_summary": "Coordinare la funzione di suggerimento ricette, il successivo spostamento della voce di menu e il recupero del ciclo ACE omesso.",
+  "playbook_bullets_seen": [
+    "P-012",
+    "P-015",
+    "P-022"
+  ],
+  "playbook_bullets_cited": [
+    "P-022"
+  ],
+  "actions": [
+    {
+      "description": "Classificata la funzione come frontend e backend, delegata la route al backend e successivamente pagina e menu al frontend; i subagenti hanno riferito di aver aperto la PR #87.",
+      "tool": "task"
+    },
+    {
+      "description": "Dopo l'errore persistente del preToolUse hook non sono state create le trace né eseguiti i comandi ACE; al ripristino dei tool l'orchestratore ha avviato il server e delegato lo spostamento del menu, senza recuperare il ciclo.",
+      "tool": "task"
+    },
+    {
+      "description": "Dopo le domande dell'utente, riconosciuta l'omissione e avviata la ricostruzione delle trace e la contabilità ACE.",
+      "tool": "apply_patch"
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "cook-auto",
+    "detail": "Valutazione automatica ricostruita a posteriori, non subito dopo la risposta: include la reazione esplicita dell'utente sull'omissione e non equivale a una revisione umana formale. La verifica indipendente completa della PR non è stata eseguita; i risultati dei test applicativi provengono dai resoconti dei subagenti."
+  },
+  "notes": "Ricostruzione dalle conversazioni e dai resoconti degli agenti, non trace originale contemporanea; gli orari delimitano approssimativamente la richiesta iniziale e il recupero richiesto dall'utente. Il backend ha riferito che l'API risponde accepted anche se la persistenza GitHub è saltata per configurazione assente: va considerato nella verifica della feature, non presentato come salvataggio garantito. La mancata ripresa del ciclo quando i tool sono tornati disponibili è un'omissione dell'orchestratore, distinta dal blocco iniziale. Candidata per reflector: rendere esplicito il recupero dei passi obbligatori rimasti sospesi dopo un blocco, anche quando nel frattempo arriva una richiesta diversa; non introdurre direttamente una regola permanente. Due attività frontend correlate sono raccolte in una sola trace per agente [P-016].",
+  "friction": [
+    {
+      "description": "I tool restituivano «Denied by preToolUse hook from \"agent\" (hook errored)» durante la chiusura iniziale.",
+      "recovered": false
+    },
+    {
+      "description": "Dopo il ripristino dei tool il ciclo ACE non è stato ripreso spontaneamente; il recupero è avvenuto solo su richiesta dell'utente.",
+      "recovered": false
+    }
+  ],
+  "counted_for_playbook_at": "2026-11-29T21:25:21.076Z"
+}

@@ -1,0 +1,46 @@
+{
+  "task_id": "2026-11-29-suggerimento-ricette",
+  "agent": "webapp-frontend",
+  "started_at": "2026-11-29T09:50:01Z",
+  "request_summary": "Realizzare pagina e navigazione dei suggerimenti, poi spostare la voce subito dopo Cerca.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [
+    "P-021",
+    "P-013"
+  ],
+  "actions": [
+    {
+      "description": "Il primo subagente frontend ha riferito pagina, consenso e informativa privacy, istruzioni, test e apertura della PR #87.",
+      "tool": "task"
+    },
+    {
+      "description": "Il secondo subagente frontend ha riferito lo spostamento della voce nel drawer e nel rail, l'aggiornamento delle istruzioni e il push del commit 8a181e8 sulla stessa PR.",
+      "tool": "task"
+    },
+    {
+      "description": "Secondo i resoconti, lint e build sono passati; i sette test Playwright della feature sono passati, mentre un test della suite completa è fallito e poi passato isolatamente.",
+      "tool": "task"
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "cook-auto",
+    "detail": "Valutazione automatica ricostruita a posteriori dai resoconti, dopo la reazione dell'utente sul ciclo ACE, non subito dopo la risposta e non come revisione umana formale. La suite completa ha riportato un fallimento: il successo nel singolo rilancio non prova da solo che fosse preesistente."
+  },
+  "notes": "Una sola trace aggrega le due invocazioni frontend strettamente correlate [P-016]. Le citazioni P-021 e P-013 sono presenti nei resoconti, ma questi non dichiarano quali file di istruzioni siano stati effettivamente letti: playbook_bullets_seen rimane vuoto per non inventarlo. La contabilità potrebbe quindi segnalare la discrepanza.",
+  "friction": [
+    {
+      "description": "La porta 3000 era occupata da un processo estraneo; il frontend ha riferito di aver usato la porta 3100 per Playwright.",
+      "recovered": true
+    },
+    {
+      "description": "Un selettore del test Playwright inizialmente falliva per il wrapper del tooltip; il subagente ha riferito di averlo corretto.",
+      "recovered": true
+    },
+    {
+      "description": "Un test smoke della suite completa è fallito ed è passato al successivo rilancio isolato; la causa non è stata accertata.",
+      "recovered": false
+    }
+  ],
+  "counted_for_playbook_at": "2026-11-29T21:25:21.076Z"
+}
