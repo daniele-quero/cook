@@ -1,0 +1,149 @@
+.recipe-suggestion-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.recipe-suggestion-field {
+  display: grid;
+  gap: 8px;
+}
+
+.recipe-suggestion-field label {
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.recipe-suggestion-field textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: 14px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  outline: 0;
+  font-family: inherit;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.recipe-suggestion-field textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px var(--orange-soft);
+}
+
+.recipe-suggestion-field textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.recipe-suggestion-counter {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.recipe-suggestion-consent {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+  background: #fff1e9;
+  border-left: 3px solid var(--orange);
+  border-radius: 4px;
+}
+
+.recipe-suggestion-consent p {
+  margin: 0;
+  color: #67412f;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.recipe-suggestion-consent a {
+  color: var(--orange);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.recipe-suggestion-consent-check {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  margin: 0;
+  color: #67412f;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.recipe-suggestion-consent-check input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex: 0 0 auto;
+  accent-color: var(--orange);
+}
+
+.recipe-suggestion-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.recipe-suggestion-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 20px;
+  color: white;
+  background: var(--orange);
+  border: 0;
+  border-radius: 5px;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.recipe-suggestion-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.recipe-suggestion-status {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 5px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.recipe-suggestion-status svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.recipe-suggestion-status-accepted {
+  color: var(--sage-ink);
+  background: var(--sage);
+}
+
+.recipe-suggestion-status-rejected {
+  color: #67412f;
+  background: #fff1e9;
+}
+
+.recipe-suggestion-status-error {
+  color: #8a2600;
+  background: #fff1e9;
+  border-left: 3px solid var(--orange);
+}

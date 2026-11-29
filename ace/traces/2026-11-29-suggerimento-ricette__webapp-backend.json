@@ -1,0 +1,31 @@
+{
+  "task_id": "2026-11-29-suggerimento-ricette",
+  "agent": "webapp-backend",
+  "started_at": "2026-11-29T09:50:01Z",
+  "request_summary": "Implementare il controllo AI e la persistenza dei suggerimenti per nuove ricette.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Il subagente ha riferito di aver isolato il lavoro nel worktree della feature, implementato POST /api/recipe-suggestion con classificazione e pubblicazione GitHub, e inviato il commit c389a47.",
+      "tool": "task"
+    },
+    {
+      "description": "Il subagente ha riferito lint e build riusciti e 74 test unitari superati, inclusi quelli della route complete esistente.",
+      "tool": "task"
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "cook-auto",
+    "detail": "Valutazione automatica ricostruita a posteriori dai resoconti, dopo la reazione dell'utente sul ciclo ACE, non subito dopo la risposta e non come revisione umana formale. La verifica indipendente completa del contratto non è stata eseguita."
+  },
+  "notes": "Non è verificabile dal resoconto quali istruzioni ACE il subagente abbia effettivamente letto. Il subagente ha riferito che la route restituisce accepted anche quando la persistenza viene saltata per mancanza di configurazione GitHub; tale comportamento non garantisce il salvataggio e richiede una verifica rispetto alla richiesta originaria. Dettagli non presenti nel resoconto non sono ricostruibili.",
+  "friction": [
+    {
+      "description": "Il worktree principale conteneva modifiche estranee e il backend ha riferito di aver usato un worktree dedicato.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-11-29T21:25:21.076Z"
+}
