@@ -1,0 +1,44 @@
+{
+  "task_id": "2026-11-29-cacio-pepe-sousvide",
+  "agent": "cook-biosafety",
+  "started_at": "2026-11-29T10:58:00Z",
+  "ended_at": "2026-11-29T11:07:00Z",
+  "request_summary": "Verificare (non calcolare da zero) il margine di pastorizzazione gia' presente in ricetta per Listeria monocytogenes in una crema di pecorino cotta sottovuoto a 72C/80C al centro, per consumo immediato, e confermare che fecola/mais non cambino il margine.",
+  "playbook_bullets_seen": [
+    "P-004"
+  ],
+  "playbook_bullets_cited": [
+    "P-004"
+  ],
+  "actions": [
+    {
+      "description": "Tentata verifica della coppia D-value citata nel file (D65,6C=17,1s; D71,7C=0,9s) su PubMed/ScienceDirect/FSIS; trovato un paper open-access pertinente (Rowan & Anderson 1998) ma con temperature diverse (56-63C), senza poter ricondurre la coppia esatta a una fonte primaria libera",
+      "tool": "web_fetch"
+    },
+    {
+      "description": "Usato lo standard regolatorio HTST 71,7C/15s (FDA Grade A Pasteurized Milk Ordinance) come ancora indipendente e verificabile per confermare l'ordine di grandezza del margine, invece di dichiarare verificata la coppia D-value non ritracciabile",
+      "tool": "reasoning"
+    },
+    {
+      "description": "Confermato che il bagno piu' caldo per il mais (85C vs 75C) non riduce il margine di sicurezza (anzi lo aumenta a parita' di z-value)",
+      "tool": "reasoning"
+    },
+    {
+      "description": "[P-004] Distinto esplicitamente lo scope 'consumo immediato' (coperto da questa valutazione) da 'preparazione anticipata e conservazione' (non coperto, richiede valutazione dedicata separata per rischio C. botulinum non proteolitico in ambiente sottovuoto refrigerato)",
+      "tool": "reasoning"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "cook-auto",
+    "detail": "Margine confermato ampio e indipendente dalla scelta fecola/mais; segnalata esplicitamente la citazione D-value non ri-tracciabile oggi, risolta affiancando un riferimento alternativo verificabile nel file invece di lasciarla come unica fonte."
+  },
+  "notes": "",
+  "friction": [
+    {
+      "description": "Fonte primaria esatta della coppia D65,6C/D71,7C citata nel file non rintracciabile con i tool disponibili in sessione (Google/Bing non utilizzabili, ScienceDirect/FSIS 403); risolto affiancando il riferimento regolatorio HTST verificabile invece di lasciare la citazione isolata",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-11-29T11:13:04.727Z"
+}
