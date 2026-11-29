@@ -122,7 +122,9 @@ test("a failed save shows an error and keeps the proposed text", async ({ page }
   await page.locator(".recipe-suggestion-consent-check input[type='checkbox']").check();
   await page.getByRole("button", { name: "Invia la proposta" }).click();
 
-  await expect(page.getByRole("alert")).toContainText("Il salvataggio delle proposte non è configurato sul server.");
+  await expect(page.getByRole("alert").filter({
+    hasText: "Il salvataggio delle proposte non è configurato sul server.",
+  })).toBeVisible();
   await expect(page.locator(".recipe-suggestion-status-accepted")).toHaveCount(0);
   await expect(page.locator("#recipe-suggestion-input")).toHaveValue(message);
 });
