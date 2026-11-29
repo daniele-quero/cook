@@ -230,7 +230,8 @@ export default function IstruzioniPage() {
 
       <h2 id="proponi-una-ricetta">Proponi una ricetta</h2>
       <p>
-        Dal link “Proponi una ricetta” nella navigazione (sezione Metodologia, su desktop e nel menu mobile) apri una
+        Il link “Proponi una ricetta” è una voce di navigazione principale, subito sotto “Cerca”: lo trovi nella
+        barra laterale su desktop e nel menu a tendina su mobile, non più tra i link di metodologia. Da lì apri una
         pagina dedicata dove puoi descrivere liberamente un&apos;idea di ricetta: un piatto, un ingrediente o una
         tecnica che vorresti vedere pubblicata. Non è una generazione immediata: il testo viene prima verificato da un
         guardrail automatico che controlla solo se descrive davvero un&apos;idea di cucina pertinente.

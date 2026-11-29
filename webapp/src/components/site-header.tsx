@@ -21,7 +21,6 @@ const infoLinks: NavLink[] = [
   { label: "Chi sono / Metodologia", href: "/supporto#chi-siamo" },
   { label: "FAQ", href: "/faq" },
   { label: "Istruzioni", href: "/istruzioni" },
-  { label: "Proponi una ricetta", href: "/suggerisci-ricetta", icon: ChefHat },
 ];
 
 const footerLinks = [...supportLinks, { label: "Chi sono", href: "/supporto#chi-siamo" }];
@@ -110,6 +109,12 @@ export function SiteHeader() {
               <Search size={19} aria-hidden="true" />
               Cerca
             </button>
+          </Tooltip>
+          <Tooltip content="Proponi una nuova idea di ricetta da far valutare per la pubblicazione.">
+            <Link href="/suggerisci-ricetta">
+              <ChefHat size={19} aria-hidden="true" />
+              Proponi una ricetta
+            </Link>
           </Tooltip>
         </nav>
 
@@ -216,6 +221,12 @@ export function SiteHeader() {
               <Search size={19} aria-hidden="true" />
               <span>Cerca</span>
             </button>
+          </Tooltip>
+          <Tooltip content="Proponi una nuova idea di ricetta da far valutare per la pubblicazione.">
+            <Link href="/suggerisci-ricetta" onClick={closeDrawer}>
+              <ChefHat size={19} aria-hidden="true" />
+              <span>Proponi una ricetta</span>
+            </Link>
           </Tooltip>
 
           <div className="drawer-section">

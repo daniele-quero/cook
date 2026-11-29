@@ -2,13 +2,19 @@ import { expect, test } from "@playwright/test";
 
 const introText = "Hai in mente un piatto, un ingrediente o una tecnica";
 
-test("desktop navigation exposes a link to 'Proponi una ricetta' leading to the new page", async ({ page }) => {
+test("desktop navigation exposes a primary nav link to 'Proponi una ricetta' right after 'Cerca'", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
 
-  const railLink = page.locator(".desktop-rail .rail-link", { hasText: "Proponi una ricetta" });
+  const railNavItems = page.locator(".desktop-rail .rail-nav > *");
+  await expect(railNavItems).toHaveCount(6);
+  await expect(railNavItems.nth(4)).toContainText("Cerca");
+  await expect(railNavItems.nth(5)).toContainText("Proponi una ricetta");
+
+  const railLink = page.locator(".desktop-rail .rail-nav a[href='/suggerisci-ricetta']");
   await expect(railLink).toBeVisible();
-  await expect(railLink).toHaveAttribute("href", "/suggerisci-ricetta");
+  // Non deve più comparire nella sezione "Metodologia" come link secondario.
+  await expect(page.locator(".desktop-rail .rail-link", { hasText: "Proponi una ricetta" })).toHaveCount(0);
 
   await railLink.click();
   await expect(page).toHaveURL(/\/suggerisci-ricetta$/);
@@ -16,14 +22,20 @@ test("desktop navigation exposes a link to 'Proponi una ricetta' leading to the 
   await expect(page.locator("article.legal-content")).toContainText(introText);
 });
 
-test("mobile drawer menu also exposes a link to 'Proponi una ricetta'", async ({ page }) => {
+test("mobile drawer menu exposes the same primary nav link right after 'Cerca'", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
   await page.getByRole("button", { name: "Apri menu" }).click();
-  const drawerLink = page.locator(".mobile-drawer a", { hasText: "Proponi una ricetta" });
+
+  const drawerNavItems = page.locator(".mobile-drawer .drawer-nav > *");
+  await expect(drawerNavItems.nth(5)).toContainText("Proponi una ricetta");
+  await expect(drawerNavItems.nth(4)).toContainText("Cerca");
+
+  const drawerLink = page.locator(".mobile-drawer .drawer-nav a[href='/suggerisci-ricetta']");
   await expect(drawerLink).toBeVisible();
-  await expect(drawerLink).toHaveAttribute("href", "/suggerisci-ricetta");
+  // Non deve più comparire nella sezione "Metodologia" del drawer.
+  await expect(page.locator(".mobile-drawer .drawer-section a", { hasText: "Proponi una ricetta" })).toHaveCount(0);
 
   await drawerLink.click();
   await expect(page).toHaveURL(/\/suggerisci-ricetta$/);
