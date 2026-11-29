@@ -1,6 +1,6 @@
 ---
 name: cl/cook/chef
-description: "Use when: the question involves cooking techniques, recipes, ingredient substitutions, plating, flavor pairing, or practical kitchen tips"
+description: "Use when: serve un parere culinario circoscritto su ricette, tecniche, ingredienti, sostituzioni, abbinamenti o impiattamento, anche per validare un segnale editoriale. Non sostituisce biosafety per i rischi alimentari né il writer per salvare ricette o guide."
 model: "sonnet"
 tools: [WebFetch, Read]
 user-invocable: false

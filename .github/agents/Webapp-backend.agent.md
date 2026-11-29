@@ -1,7 +1,7 @@
 ---
 name: gh/webapp/backend
-description: "Use when: il task riguarda route API (Next.js Route Handlers), integrazione con l'AI Gateway, gestione env/secrets o logica server-side dell'app in webapp/"
-tools: [bash, powershell, list_bash, list_powershell, read_bash, read_powershell, stop_bash, stop_powershell, write_bash, write_powershell, apply_patch, create, edit, view, glob, grep, rg, search/codebase, web_fetch, read, write, search, execute, web/fetch, read/terminalLastCommand]
+description: "Use when: implementare route API, integrazione AI Gateway, configurazione server o logica server-side in webapp/. Comunica contratto, errori e verifiche al chiamante; se è necessaria una modifica UI, segnala la dipendenza al chiamante invece di assumerne il lavoro."
+tools: [read, search, edit, execute, web, search/codebase, web/fetch, read/terminalLastCommand]
 user-invocable: true
 ---
 <!-- Wrapper generato da scripts/sync-agent-wrappers.js; non modificare qui il comportamento. -->

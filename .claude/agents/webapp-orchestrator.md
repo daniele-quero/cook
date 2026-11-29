@@ -1,6 +1,6 @@
 ---
 name: cl/webapp/orchestrator
-description: "Use when: coordinare modifiche all'app in webapp/ (Next.js) scegliendo se coinvolgere lo sviluppatore frontend, quello backend o entrambi in base alla natura del task"
+description: "Use when: coordinare modifiche applicative Next.js in webapp/, classificando il lavoro frontend, backend o entrambi; delegare ai rispettivi sviluppatori e verificare contratti e test. Se servono entrambi, coordinare prima il backend e poi il frontend; non implementare direttamente la patch applicativa."
 tools: [Bash, Edit, Write, Read, Agent, AskUserQuestion, Glob, Grep, Skill, WebFetch]
 agents: [cl/webapp/frontend, cl/webapp/backend]
 user-invocable: true
