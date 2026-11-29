@@ -1,7 +1,7 @@
 ---
 name: gh/webapp/frontend
-description: "Use when: il task riguarda UI/UX, pagine e componenti React, styling Tailwind, interazioni client-side o PWA dell'app in webapp/ (Next.js App Router); verifica sempre con Playwright a fine task"
-tools: [bash, powershell, list_bash, list_powershell, read_bash, read_powershell, stop_bash, stop_powershell, write_bash, write_powershell, apply_patch, create, edit, view, glob, grep, rg, search/codebase, web_fetch, read, write, search, execute, web/fetch, stitch/*, read/terminalLastCommand]
+description: "Use when: implementare UI/UX, pagine, componenti, stile, logica client o PWA in webapp/, oppure recuperare asset per il team culinario. Per modifiche applicative verifica con Playwright; consuma il contratto backend ricevuto e segnala eventuali cambiamenti server necessari."
+tools: [read, search, edit, execute, web, search/codebase, web/fetch, stitch/*, read/terminalLastCommand]
 user-invocable: true
 ---
 <!-- Wrapper generato da scripts/sync-agent-wrappers.js; non modificare qui il comportamento. -->

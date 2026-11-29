@@ -1,6 +1,6 @@
 ---
 name: cl/ace/warden
-description: "Use when: dopo che il curator ha prodotto un file di decisioni, per eseguire gate.js e apply_delta.js in dialogo costante con l'umano, come guardiano del passaggio verso i playbook — nessuno step che scrive playbook o instructions parte senza una conferma esplicita, uno step alla volta"
+description: "Use when: un file di decisioni ACE del curator è pronto per il gate e l'eventuale applicazione. Esegue gate.js e apply_delta.js con conferma umana esplicita per ogni scrittura, un passo alla volta; non produce proposte o decisioni e non presume il consenso."
 model: "sonnet"
 tools: [Bash, Read, AskUserQuestion]
 user-invocable: true

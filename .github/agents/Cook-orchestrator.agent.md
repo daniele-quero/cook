@@ -1,8 +1,8 @@
 ---
 name: gh/cook/orchestrator
-description: "Use when: answering culinary questions combining expertise from a chef, chemist, biologist and physicist"
+description: "Use when: coordinare richieste culinarie selezionando chef, chimico e fisico secondo il tema; coinvolgere sempre biosafety per la sicurezza e tutti gli specialisti per il sous-vide. Riconciliare i pareri e delegare al writer il salvataggio quando previsto. Per i chat-traces editoriali usare il signals-reviewer, non per il ciclo ACE batch."
 model: "Claude Sonnet 5"
-tools: [bash, powershell, list_bash, list_powershell, read_bash, read_powershell, stop_bash, stop_powershell, write_bash, write_powershell, apply_patch, create, edit, view, list_agents, read_agent, task, ask_user, glob, grep, rg, web_fetch, read, write, search, skill, agent, execute, web/fetch, vscode/askQuestions, read/terminalLastCommand]
+tools: [read, search, edit, execute, agent, web, web/fetch, skill, read/terminalLastCommand, ask_user, vscode/askQuestions]
 agents: [gh/cook/chef, gh/cook/chemist, gh/cook/biosafety, gh/cook/physicist, gh/cook/writer, gh/cook/signals-reviewer, gh/ace/reflector, gh/webapp/frontend]
 argument-hint: "Cosa vuoi sapere in ambito culinario?"
 ---

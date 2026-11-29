@@ -1,6 +1,6 @@
 ---
 name: cl/ace/reflector
-description: "Use when: gira in batch per leggere le trace accumulate in ace/traces/ e produrre proposte strutturate di lezioni operative in ace/proposals/, senza mai scrivere direttamente i playbook"
+description: "Use when: analizzare il batch delle trace ACE in ace/traces/ e produrre proposte di lezioni in ace/proposals/, su richiesta o al raggiungimento della soglia prevista. Non è il reviewer dei chat-traces editoriali e non decide né applica lezioni ai playbook."
 model: "sonnet"
 tools: [Bash, Edit, Write, Read, Agent, Glob, Grep]
 agents: [cl/ace/curator]

@@ -1,6 +1,6 @@
 ---
 name: cl/cook/physicist
-description: "Use when: the question involves heat transfer, thermodynamics, pressure cooking, emulsion physics, texture, viscosity, or physical properties of food"
+description: "Use when: serve analizzare o validare trasferimento di calore, cottura, pressione, texture o fisica degli alimenti, anche quando il procedimento dipende da uno strumento o contenitore. Il modello fisico non sostituisce la valutazione di sicurezza alimentare del biosafety."
 model: "sonnet"
 tools: [WebFetch, Read]
 user-invocable: false

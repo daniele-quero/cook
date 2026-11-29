@@ -1,6 +1,6 @@
 ---
 name: cl/ace/curator
-description: "Use when: gira in batch dopo il reflector per decidere quali proposte diventano operazioni tipizzate (ADD/UPDATE/DEPRECATE/MERGE/PROMOTE) sui playbook, producendo un file di decisioni pronto per il gate"
+description: "Use when: valutare le proposte ACE prodotte dal reflector e preparare decisioni tipizzate sui playbook per il gate. Non analizza direttamente i chat-traces editoriali, non applica le decisioni e non sostituisce il sign-off umano gestito dal warden."
 model: "sonnet"
 tools: [Read, Write, Edit, Grep, Glob, Bash, Agent]
 agents: [cl/ace/warden]

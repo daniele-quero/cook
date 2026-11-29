@@ -1,6 +1,6 @@
 ---
 name: cl/webapp/backend
-description: "Use when: il task riguarda route API (Next.js Route Handlers), integrazione con l'AI Gateway, gestione env/secrets o logica server-side dell'app in webapp/"
+description: "Use when: implementare route API, integrazione AI Gateway, configurazione server o logica server-side in webapp/. Comunica contratto, errori e verifiche al chiamante; se è necessaria una modifica UI, segnala la dipendenza al chiamante invece di assumerne il lavoro."
 tools: [Bash, Edit, Write, Read, Glob, Grep, WebFetch]
 user-invocable: true
 ---

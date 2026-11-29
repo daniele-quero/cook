@@ -1,6 +1,6 @@
 ---
 name: cl/cook/signals-reviewer
-description: "Use when: bisogna leggere i segnali (chat-traces) raccolti dalla webapp in webapp/recipes/chat-traces/, valutarli con i sub-agenti culinari opportuni, e decidere se usarli per modificare ricette esistenti o crearne di nuove ispirate ad esse"
+description: "Use when: rivedere esplicitamente i chat-traces editoriali in webapp/recipes/chat-traces/, valutare i segnali con gli specialisti culinari e decidere eventuali modifiche o nuove ricette, previa approvazione umana. Non analizza trace ACE né sostituisce reflector, curator o warden."
 model: "sonnet"
 tools: [Read, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Grep]
 agents: [cl/cook/chef, cl/cook/chemist, cl/cook/biosafety, cl/cook/physicist, cl/cook/writer]

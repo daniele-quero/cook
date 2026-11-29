@@ -1,6 +1,6 @@
 ---
 name: cl/webapp/frontend
-description: "Use when: il task riguarda UI/UX, pagine e componenti React, styling Tailwind, interazioni client-side o PWA dell'app in webapp/ (Next.js App Router); verifica sempre con Playwright a fine task"
+description: "Use when: implementare UI/UX, pagine, componenti, stile, logica client o PWA in webapp/, oppure recuperare asset per il team culinario. Per modifiche applicative verifica con Playwright; consuma il contratto backend ricevuto e segnala eventuali cambiamenti server necessari."
 tools: [Bash, Edit, Write, Read, Glob, Grep, WebFetch]
 user-invocable: true
 ---

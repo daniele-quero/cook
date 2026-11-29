@@ -1,6 +1,6 @@
 ---
 name: cl/cook/writer
-description: "Use when: the mission is to synthesize a response and save it as a markdown file with a unique title, either as a recipe in webapp/recipes/ or as a technical guide in webapp/guides/. Gestisce anche la manutenzione/riscrittura in-place di ricette e guide esistenti secondo write.instructions.md"
+description: "Use when: creare o aggiornare una ricetta o guida Markdown, anche su incarico dell'orchestratore culinario o del signals-reviewer, a partire da contenuti e decisioni già forniti. Usa webapp/recipes/ o webapp/guides/ secondo il tipo; non sostituisce la validazione specialistica o l'approvazione richiesta."
 model: "haiku"
 tools: [Edit, Glob, Read, Write, AskUserQuestion]
 user-invocable: true
