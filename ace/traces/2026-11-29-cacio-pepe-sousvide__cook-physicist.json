@@ -1,0 +1,31 @@
+{
+  "task_id": "2026-11-29-cacio-pepe-sousvide",
+  "agent": "cook-physicist",
+  "started_at": "2026-11-29T10:58:00Z",
+  "ended_at": "2026-11-29T11:05:00Z",
+  "request_summary": "Verificare (non calcolare da zero) i tempi di cottura sous-vide gia' presenti in ricetta per una crema cacio e pepe in busta piatta 1/1,5 cm, bagno 75C/centro 72C (fecola) e 85C/centro 80C (mais), con modello di conduzione a lastra piana.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Applicato modello di conduzione transitoria a lastra piana (soluzione a un termine di Fourier/Heisler, Incropera), calibrato con dati sperimentali di Baldwin 2012 per alfa e h",
+      "tool": "reasoning"
+    },
+    {
+      "description": "Stimato il tempo per fecola (bagno 75C, target 72C) come coerente con i 20/29-30 min di ricetta per h~65 W/m2K",
+      "tool": "reasoning"
+    },
+    {
+      "description": "Stimato il tempo per mais (bagno 85C, target 80C) con lo stesso h/alfa e trovato che la sola conduzione predirebbe un tempo PIU' BREVE (12-16 min / 21,5-26 min) di quanto riportato in ricetta (21/30 min); segnalato esplicitamente come discrepanza non pienamente spiegata dalla sola fisica del calore sensibile, ipotizzando calore latente di gelatinizzazione come causa piu' probabile ma fuori dal proprio perimetro",
+      "tool": "reasoning"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "cook-auto",
+    "detail": "Risposta completa, con assunzioni esplicite (h, alfa, T0) dichiarate come stime non misurate, e una discrepanza reale segnalata con onesta' invece di essere nascosta o forzata a coincidere con il valore di ricetta."
+  },
+  "notes": "La discrepanza segnalata (mais: fisica pura prevede tempo piu' breve, ricetta riporta tempo piu' lungo) e' stata gestita dall'orchestratore come margine prudenziale/possibile calore latente, non come errore da correggere nei minuti riportati in ricetta: nessun rischio di sicurezza, solo imprecisione nella spiegazione tecnica (corretta in ricetta).",
+  "friction": [],
+  "counted_for_playbook_at": "2026-11-29T11:13:04.727Z"
+}

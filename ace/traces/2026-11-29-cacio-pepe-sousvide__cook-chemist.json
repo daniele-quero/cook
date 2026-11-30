@@ -1,0 +1,44 @@
+{
+  "task_id": "2026-11-29-cacio-pepe-sousvide",
+  "agent": "cook-chemist",
+  "started_at": "2026-11-29T10:58:00Z",
+  "ended_at": "2026-11-29T11:06:00Z",
+  "request_summary": "Verificare (non calcolare da zero) le temperature di gelatinizzazione gia' presenti in ricetta per fecola di patate vs amido di mais in matrice pecorino/acqua, e il fattore di sostituzione (+~30%) tra i due amidi.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Tentata verifica di Singh et al. 2003 (Food Chemistry) via web_fetch: bloccato da paywall Elsevier; dichiarato esplicitamente come dato non ri-verificabile oggi invece di presentarlo come confermato",
+      "tool": "web_fetch"
+    },
+    {
+      "description": "Recuperata con successo una fonte alternativa (ScienceDirect topics 'Starch Gelatinization', citando Waterschoot et al. 2015) che conferma qualitativamente mais > patata in temperatura di gelatinizzazione",
+      "tool": "web_fetch"
+    },
+    {
+      "description": "Recuperato abstract di Elgadir, Hashim & Rahman 2009 (Comprehensive Reviews in Food Science and Food Safety) a supporto dell'innalzamento delle temperature di completamento in presenza di sali/proteine, con range compatibile con i 72C/80C di ricetta",
+      "tool": "web_fetch"
+    },
+    {
+      "description": "Confermato il fattore di sostituzione +~30% come coerente con l'intervallo pratico 1:1-1,5:1 riportato da fonti di cucina professionale",
+      "tool": "reasoning"
+    },
+    {
+      "description": "Segnalata la lucidita/trasparenza come punto a favore della fecola (non del mais come erroneamente scritto nel file prima della correzione)",
+      "tool": "reasoning"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "cook-auto",
+    "detail": "Verifica completata con distinzione esplicita tra dati confermati da fetch live, dati di manualistica non ri-verificati in sessione, e un'imprecisione del file originale individuata (lucidita' fecola vs mais) e poi corretta dall'orchestratore."
+  },
+  "notes": "",
+  "friction": [
+    {
+      "description": "Fonte primaria citata (Singh et al. 2003) irraggiungibile per paywall; sostituita con fonti alternative accessibili (ScienceDirect topics, Elgadir et al. 2009) che confermano la stessa direzione qualitativa",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-11-29T11:13:04.727Z"
+}

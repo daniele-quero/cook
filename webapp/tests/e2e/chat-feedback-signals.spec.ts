@@ -291,7 +291,7 @@ test("chiudere la chat ritenta /api/complete fino al primo successo e interrompe
 
   await page.evaluate(() => {
     const nativeSetTimeout = window.setTimeout.bind(window);
-    window.setTimeout = ((handler, timeout, ...args) => nativeSetTimeout(
+    window.setTimeout = ((handler: TimerHandler, timeout?: number, ...args: unknown[]) => nativeSetTimeout(
       handler,
       timeout === 15_000 ? 10 : timeout,
       ...args,
@@ -344,7 +344,7 @@ test("una trace_persistence failed con HTTP 200 ritenta /api/complete e ripristi
 
   await page.evaluate(() => {
     const nativeSetTimeout = window.setTimeout.bind(window);
-    window.setTimeout = ((handler, timeout, ...args) => nativeSetTimeout(
+    window.setTimeout = ((handler: TimerHandler, timeout?: number, ...args: unknown[]) => nativeSetTimeout(
       handler,
       timeout === 15_000 ? 10 : timeout,
       ...args,

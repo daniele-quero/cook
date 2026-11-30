@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpenText, Clock, Menu, Search, Settings2, Sparkles, X } from "lucide-react";
+import { BookOpenText, ChefHat, Clock, Menu, Search, Settings2, Sparkles, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { SearchOverlay, type SearchScope } from "@/components/search-overlay";
 import { Tooltip } from "@/components/tooltip";
@@ -15,7 +15,9 @@ const supportLinks = [
   { label: "Supporto", href: "/supporto" },
 ];
 
-const infoLinks = [
+type NavLink = { label: string; href: string; icon?: typeof ChefHat };
+
+const infoLinks: NavLink[] = [
   { label: "Chi sono / Metodologia", href: "/supporto#chi-siamo" },
   { label: "FAQ", href: "/faq" },
   { label: "Istruzioni", href: "/istruzioni" },
@@ -108,6 +110,12 @@ export function SiteHeader() {
               Cerca
             </button>
           </Tooltip>
+          <Tooltip content="Proponi una nuova idea di ricetta da far valutare per la pubblicazione.">
+            <Link href="/suggerisci-ricetta">
+              <ChefHat size={19} aria-hidden="true" />
+              Proponi una ricetta
+            </Link>
+          </Tooltip>
         </nav>
 
         <div className="rail-section" aria-label="Link utili">
@@ -123,7 +131,10 @@ export function SiteHeader() {
           <p className="rail-section-label">Metodologia</p>
           {infoLinks.map((link) => (
             <Tooltip key={link.href} content={`Apri la pagina ${link.label}.`}>
-              <Link className="rail-link" href={link.href}>{link.label}</Link>
+              <Link className="rail-link" href={link.href}>
+                {link.icon && <link.icon size={17} aria-hidden="true" />}
+                {link.label}
+              </Link>
             </Tooltip>
           ))}
         </div>
@@ -211,6 +222,12 @@ export function SiteHeader() {
               <span>Cerca</span>
             </button>
           </Tooltip>
+          <Tooltip content="Proponi una nuova idea di ricetta da far valutare per la pubblicazione.">
+            <Link href="/suggerisci-ricetta" onClick={closeDrawer}>
+              <ChefHat size={19} aria-hidden="true" />
+              <span>Proponi una ricetta</span>
+            </Link>
+          </Tooltip>
 
           <div className="drawer-section">
             <p className="drawer-section-label">Supporto</p>
@@ -225,7 +242,10 @@ export function SiteHeader() {
             <p className="drawer-section-label">Metodologia</p>
             {infoLinks.map((link) => (
               <Tooltip key={link.href} content={`Apri la pagina ${link.label}.`}>
-                <Link href={link.href} onClick={closeDrawer}>{link.label}</Link>
+                <Link href={link.href} onClick={closeDrawer}>
+                  {link.icon && <link.icon size={18} aria-hidden="true" />}
+                  <span>{link.label}</span>
+                </Link>
               </Tooltip>
             ))}
           </div>

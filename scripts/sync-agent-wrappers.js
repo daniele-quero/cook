@@ -212,7 +212,7 @@ function renderWrapper(agent, platform, byId) {
 
 function writeOrCheck(targetPath, content, checkOnly) {
   const existing = fs.existsSync(targetPath) ? fs.readFileSync(targetPath, 'utf8') : null;
-  if (existing === content) return false;
+  if (existing !== null && existing.replace(/\r\n/g, '\n') === content) return false;
   if (!checkOnly) {
     fs.mkdirSync(path.dirname(targetPath), { recursive: true });
     fs.writeFileSync(targetPath, content);

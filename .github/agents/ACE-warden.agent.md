@@ -1,8 +1,8 @@
 ---
 name: gh/ace/warden
-description: "Use when: dopo che il curator ha prodotto un file di decisioni, per eseguire gate.js e apply_delta.js in dialogo costante con l'umano, come guardiano del passaggio verso i playbook — nessuno step che scrive playbook o instructions parte senza una conferma esplicita, uno step alla volta"
+description: "Use when: un file di decisioni ACE del curator è pronto per il gate e l'eventuale applicazione. Esegue gate.js e apply_delta.js con conferma umana esplicita per ogni scrittura, un passo alla volta; non produce proposte o decisioni e non presume il consenso."
 model: "Claude Sonnet 5"
-tools: [bash, powershell, list_bash, list_powershell, read_bash, read_powershell, stop_bash, stop_powershell, write_bash, write_powershell, view, read, read/terminalLastCommand, execute, ask_user, vscode/askQuestions]
+tools: [read, execute, read/terminalLastCommand, ask_user, vscode/askQuestions]
 user-invocable: true
 ---
 <!-- Wrapper generato da scripts/sync-agent-wrappers.js; non modificare qui il comportamento. -->

@@ -1,6 +1,6 @@
 ---
 name: cl/cook/biosafety
-description: "Use when: the question involves food safety, pathogens, toxins, contamination, allergens, preservation, shelf life, or HACCP"
+description: "Use when: una richiesta o un segnale editoriale riguarda sicurezza alimentare, patogeni, contaminazione, allergeni, conservazione, shelf life o parametri critici di cottura. Valuta rischi, limiti e fonti; non sostituisce l'approvazione umana per modifiche alle indicazioni di sicurezza."
 model: "sonnet"
 tools: [WebFetch, Read]
 user-invocable: false

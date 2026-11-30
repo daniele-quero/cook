@@ -1,8 +1,8 @@
 ---
 name: gh/cook/chef
-description: "Use when: the question involves cooking techniques, recipes, ingredient substitutions, plating, flavor pairing, or practical kitchen tips"
+description: "Use when: serve un parere culinario circoscritto su ricette, tecniche, ingredienti, sostituzioni, abbinamenti o impiattamento, anche per validare un segnale editoriale. Non sostituisce biosafety per i rischi alimentari né il writer per salvare ricette o guide."
 model: "Claude Sonnet 5"
-tools: [view, web_fetch, read, web/fetch]
+tools: [read, web, web/fetch]
 user-invocable: false
 ---
 <!-- Wrapper generato da scripts/sync-agent-wrappers.js; non modificare qui il comportamento. -->

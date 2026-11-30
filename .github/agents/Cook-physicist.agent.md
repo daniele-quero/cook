@@ -1,8 +1,8 @@
 ---
 name: gh/cook/physicist
-description: "Use when: the question involves heat transfer, thermodynamics, pressure cooking, emulsion physics, texture, viscosity, or physical properties of food"
+description: "Use when: serve analizzare o validare trasferimento di calore, cottura, pressione, texture o fisica degli alimenti, anche quando il procedimento dipende da uno strumento o contenitore. Il modello fisico non sostituisce la valutazione di sicurezza alimentare del biosafety."
 model: "Claude Sonnet 5"
-tools: [view, web_fetch, read, web/fetch]
+tools: [read, web, web/fetch]
 user-invocable: false
 ---
 <!-- Wrapper generato da scripts/sync-agent-wrappers.js; non modificare qui il comportamento. -->

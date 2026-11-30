@@ -1,8 +1,8 @@
 ---
 name: gh/ace/curator
-description: "Use when: gira in batch dopo il reflector per decidere quali proposte diventano operazioni tipizzate (ADD/UPDATE/DEPRECATE/MERGE/PROMOTE) sui playbook, producendo un file di decisioni pronto per il gate"
+description: "Use when: valutare le proposte ACE prodotte dal reflector e preparare decisioni tipizzate sui playbook per il gate. Non analizza direttamente i chat-traces editoriali, non applica le decisioni e non sostituisce il sign-off umano gestito dal warden."
 model: "Claude Sonnet 5"
-tools: [bash, powershell, list_bash, list_powershell, read_bash, read_powershell, stop_bash, stop_powershell, write_bash, write_powershell, apply_patch, create, edit, view, list_agents, read_agent, task, glob, grep, rg, search/codebase, read, write, search, execute, agent, read/terminalLastCommand]
+tools: [read, search, edit, execute, agent, search/codebase, read/terminalLastCommand]
 agents: [gh/ace/warden]
 user-invocable: true
 ---

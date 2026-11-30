@@ -1,6 +1,6 @@
 ---
 name: cl/cook/orchestrator
-description: "Use when: answering culinary questions combining expertise from a chef, chemist, biologist and physicist"
+description: "Use when: coordinare richieste culinarie selezionando chef, chimico e fisico secondo il tema; coinvolgere sempre biosafety per la sicurezza e tutti gli specialisti per il sous-vide. Riconciliare i pareri e delegare al writer il salvataggio quando previsto. Per i chat-traces editoriali usare il signals-reviewer, non per il ciclo ACE batch."
 model: "sonnet"
 tools: [Bash, Edit, Write, Read, Agent, AskUserQuestion, Glob, Grep, Skill, WebFetch]
 agents: [cl/cook/chef, cl/cook/chemist, cl/cook/biosafety, cl/cook/physicist, cl/cook/writer, cl/cook/signals-reviewer, cl/ace/reflector, cl/webapp/frontend]

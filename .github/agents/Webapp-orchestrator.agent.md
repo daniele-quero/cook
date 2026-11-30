@@ -1,7 +1,7 @@
 ---
 name: gh/webapp/orchestrator
-description: "Use when: coordinare modifiche all'app in webapp/ (Next.js) scegliendo se coinvolgere lo sviluppatore frontend, quello backend o entrambi in base alla natura del task"
-tools: [bash, powershell, list_bash, list_powershell, read_bash, read_powershell, stop_bash, stop_powershell, write_bash, write_powershell, apply_patch, create, edit, view, list_agents, read_agent, task, ask_user, glob, grep, rg, search/codebase, web_fetch, read, write, search, skill, agent, execute, vscode/askQuestions, web/fetch, read/terminalLastCommand]
+description: "Use when: coordinare modifiche applicative Next.js in webapp/, classificando il lavoro frontend, backend o entrambi; delegare ai rispettivi sviluppatori e verificare contratti e test. Se servono entrambi, coordinare prima il backend e poi il frontend; non implementare direttamente la patch applicativa."
+tools: [read, search, edit, execute, agent, web, search/codebase, web/fetch, skill, read/terminalLastCommand, ask_user, vscode/askQuestions]
 agents: [gh/webapp/frontend, gh/webapp/backend]
 user-invocable: true
 argument-hint: "Cosa vuoi cambiare o costruire nella webapp?"

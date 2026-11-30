@@ -1,8 +1,8 @@
 ---
 name: gh/cook/chemist
-description: "Use when: the question involves food chemistry, Maillard reaction, emulsions, fermentation, molecular gastronomy, or chemical properties of ingredients"
+description: "Use when: serve analizzare o validare la chimica degli alimenti, incluse reazioni, fermentazione, emulsioni e proprietà degli ingredienti. Per modelli fisici o sicurezza alimentare servono i rispettivi specialisti; non salva ricette o guide."
 model: "Claude Sonnet 5"
-tools: [view, web_fetch, read, web/fetch]
+tools: [read, web, web/fetch]
 user-invocable: false
 ---
 <!-- Wrapper generato da scripts/sync-agent-wrappers.js; non modificare qui il comportamento. -->

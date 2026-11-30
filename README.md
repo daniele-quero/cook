@@ -40,6 +40,11 @@ ruoli, delle responsabilità e del workflow non vive nei wrapper:
 - [`scripts/agent-registry.json`](scripts/agent-registry.json) definisce
   mapping di nomi, file, modelli, tool e deleghe.
 
+Le description nel registro aiutano a scegliere il ruolo adatto, distinguendo
+specialisti culinari, revisione dei chat-traces, sviluppo webapp e fasi ACE.
+Sono indicazioni procedurali per la selezione, non garantiscono da sole che
+una delega sia corretta o autorizzata.
+
 I wrapper in [`.github/agents/`](.github/agents/) e
 [`.claude/agents/`](.claude/agents/) sono generati esclusivamente da
 [`scripts/sync-agent-wrappers.js`](scripts/sync-agent-wrappers.js). Dopo ogni
@@ -51,10 +56,15 @@ point compatibili ma delegano entrambi allo stesso generatore. Non modificare
 mai a mano i wrapper per cambiare comportamento. Gli helper legacy in
 `scripts/lib/` non sono generatori alternativi e restano solo per compatibilità.
 
-Il mapping dei tool espone anche le API del runtime Agents di VS Code:
-`vscode/askQuestions` (con alias compatibile `ask_user`) per Copilot e
-`AskUserQuestion` per Claude; la lettura usa `view`/`read` su Copilot e `Read`
-su Claude. I wrapper webapp mantengono il modello ereditato dal model picker.
+I wrapper `.github/agents/` usano gli alias condivisi `read`, `search`, `edit`,
+`execute`, `agent` e `web` solo dove richiesti dal ruolo. Conservano i tool
+specifici necessari, fra cui `vscode/askQuestions` per Local e `ask_user` per
+Copilot; i tool di estensioni e MCP sono disponibili solo se presenti nella
+sessione. Le liste `agents:` limitano le deleghe nell'harness Local, ma non
+costituiscono un vincolo imposto dall'harness Copilot: lì il perimetro delle
+deleghe resta un'istruzione dell'agente. Per Claude si usano i tool del
+rispettivo runtime, incluso `AskUserQuestion`. I wrapper webapp mantengono il
+modello ereditato dal model picker.
 Il sync fallisce esplicitamente per sorgenti, nomi, deleghe o tool duplicati e
 non risolti. Per verificare la completezza esegui
 `node scripts/sync-agent-wrappers.js --check`, ripeti il sync senza modifiche,
@@ -172,6 +182,12 @@ Il contenuto viene renderizzato con `ReactMarkdown` e `remark-gfm`, comprese le 
 - Il prompt server-side chiede inoltre di mantenere la risposta intorno a 1.600 caratteri; se serve piu spazio, il modello deve prima chiudere una risposta completa e poi proporre `Vuoi che continui con <argomento successivo>?`.
 - Le istruzioni server-side richiedono cautela su sicurezza alimentare, conservazione, allergeni e cotture a bassa temperatura: il modello deve distinguere le informazioni presenti nella ricetta dalle indicazioni generali e dichiarare i limiti del contesto.
 - Alla chiusura della chat il client prova a sintetizzare i messaggi non ancora analizzati via `POST /api/complete`; in caso di errore, effettua fino a 3 retry aggiuntivi distanziati di 15 secondi e interrompe il ciclo al primo successo.
+
+### Proposte di nuove ricette
+
+La pagina `/suggerisci-ricetta` invia a `POST /api/recipe-suggestion` un testo di massimo 2.000 caratteri, dopo un consenso dedicato. Un controllo locale rifiuta le proposte nelle quali rileva indirizzi email o numeri telefonici, prima dell'invio al gateway AI; il modello verifica la pertinenza culinaria e segnala ulteriori possibili dati personali o riservati. Le proposte segnalate sono rifiutate senza essere scritte su GitHub. I controlli possono non individuare tutti i dati personali: il testo accettato viene salvato integralmente, senza anonimizzazione, in una PR del repository pubblico per la revisione umana.
+
+Il gateway richiede `AI_GATEWAY_URL` e `AI_GATEWAY_TOKEN`; il salvataggio richiede anche `GITHUB_CONTENT_PAT` e `GITHUB_CONTENT_REPO`. Una proposta viene dichiarata accettata solo dopo la creazione della PR. Per una proposta idonea, la configurazione mancante produce una risposta `503`; se la pubblicazione fallisce, la risposta è `502`.
 
 ### Chat-traces editoriali
 
