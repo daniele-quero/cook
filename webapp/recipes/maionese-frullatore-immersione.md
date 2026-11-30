@@ -19,6 +19,8 @@ Sono andato a cercare una maionese più stabile e più omogenea in modo da poter
 ### Ingredienti (regola e tabella di dosi)
 Regola: per ogni 10 g di uovo usare ~36 g di olio (Peso uovo × 3.6 = g di olio).
 
+> **Avviso di sicurezza:** questa preparazione non pastorizza le uova. La pastorizzazione non è assicurata né dalla cottura né dall'uso di olio ad alta temperatura. L'unica misura di sicurezza è usare uova già pastorizzate, secondo il protocollo di pastorizzazione descritto nella ricetta [uovo sous-vide](/recipes/uovo-sous-vide) (sezione 4). Il consumo è consigliato solo ad adulti in buona salute.
+
 | <main>Uovo pastorizzato (g, senza guscio)</main> | Olio di riso (g) | Limone (g) | Aceto di mele (g) | Sale (g) | Pepe (g) |
 |---:|---:|---:|---:|---:|---:|
 | 30 | 109 | 4.4 | 2.3 | 0.72 | 0.12 |
@@ -27,6 +29,8 @@ Regola: per ogni 10 g di uovo usare ~36 g di olio (Peso uovo × 3.6 = g di olio)
 | 60 | 218 | 8.8 | 4.6 | 1.44 | 0.24 |
 | 75 | 273 | 11.0 | 5.9 | 1.80 | 0.30 |
 | 100 | 364 | 14.7 | 7.8 | 2.40 | 0.40 |
+
+> **Avviso di sicurezza:** la pastorizzazione delle uova non è assicurata da questa preparazione, anche con olio ad alta temperatura. Usa solo uova già pastorizzate secondo il protocollo della ricetta [uovo sous-vide](/recipes/uovo-sous-vide) (sezione 4). Il consumo è consigliato solo ad adulti in buona salute.
 
 > pH obiettivo: ≤ 4.1. Le dosi di limone e aceto non garantiscono automaticamente questo valore: va verificato sul prodotto finito con uno strumento idoneo alla misura del pH negli alimenti. L'assaggio non misura il pH e il raggiungimento del valore obiettivo, da solo, non garantisce la sicurezza né convalida la durata di conservazione.
 
