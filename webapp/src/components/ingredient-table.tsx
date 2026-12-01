@@ -142,6 +142,21 @@ export function IngredientTableView({
     const baseAmount = scalable ? parseAmount(value) : undefined;
     const display = baseAmount ? scaledAmount(value, factor) ?? ingredientName(value) : ingredientName(value);
     const ratio = baseAmount && mainAmount ? baseAmount.first / mainAmount.first : undefined;
+    // Bold markdown (**) also marks the reference row for a horizontal table (see preferredHorizontalRow);
+    // render it as emphasis so the row used by the rescaling calculator stays visible, not just functional.
+    const bold = /\*\*/.test(value);
+    const content = isMain ? (
+      <Tooltip content={mainAmount ? "Modifica la quantità principale e scala automaticamente le dosi della tabella." : "La quantità principale non è disponibile per il calcolo."}>
+        <button
+          className="main-ingredient-button"
+          type="button"
+          disabled={!mainAmount}
+          onClick={() => openEditor("quantity")}
+        >
+          {ingredientName(value)}
+        </button>
+      </Tooltip>
+    ) : display;
 
     return (
       <td
@@ -150,18 +165,7 @@ export function IngredientTableView({
         data-ratio={ratio}
         data-scalable={baseAmount ? "true" : scalable ? "false" : undefined}
       >
-        {isMain ? (
-          <Tooltip content={mainAmount ? "Modifica la quantità principale e scala automaticamente le dosi della tabella." : "La quantità principale non è disponibile per il calcolo."}>
-            <button
-              className="main-ingredient-button"
-              type="button"
-              disabled={!mainAmount}
-              onClick={() => openEditor("quantity")}
-            >
-              {ingredientName(value)}
-            </button>
-          </Tooltip>
-        ) : display}
+        {bold ? <strong>{content}</strong> : content}
         {scalable && !baseAmount && /\d/.test(value) && <span className="unscaled-note">Quantità invariata</span>}
       </td>
     );

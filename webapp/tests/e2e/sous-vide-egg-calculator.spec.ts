@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const profileSafetyWarning = "In questo profilo il tuorlo NON è pastorizzato, indipendentemente dal peso o dalla temperatura di partenza inseriti.";
+const yolkSafetyNotice = "⚠️ Il tuorlo non è pastorizzato nei profili 2, 3, 4 e 5, indipendentemente dal peso o dalla temperatura di partenza inseriti qui sopra.";
 const riskNotice = "Soggetti a rischio (immunocompromessi, anziani, bambini, gravidanza): solo il profilo 1; i profili 2-5 solo con uova pastorizzate prima (57 °C × 75 min), indipendentemente dai parametri inseriti.";
 
 test("the sous-vide egg recipe recalculates profiles and preserves safety constraints", async ({ page }) => {
@@ -51,10 +51,9 @@ test("the sous-vide egg recipe recalculates profiles and preserves safety constr
   await expect(profileOneTime).toHaveAttribute("data-time-source", "recalculated");
   await expect(profileOneTime).not.toHaveText("30:00–32:00");
 
-  await expect(page.getByTestId("egg-profile-safety-1")).toHaveCount(0);
-  for (const id of ["2", "3", "4", "5"]) {
-    const warning = page.getByTestId(`egg-profile-safety-${id}`);
-    await expect(warning).toBeVisible();
-    await expect(warning).toContainText(profileSafetyWarning);
-  }
+  await expect(page.getByTestId("egg-calculator-yolk-notice-top")).toHaveText(yolkSafetyNotice);
+  await expect(page.getByTestId("egg-calculator-yolk-notice-bottom")).toHaveText(yolkSafetyNotice);
+  await expect(page.locator("tr.egg-calculator-safety-row")).toHaveCount(0);
+  const favouriteRow = favouriteTime.locator("xpath=ancestor::tr");
+  await expect(favouriteRow.locator("td").first()).toContainText("⭐");
 });
