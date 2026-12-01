@@ -23,12 +23,9 @@ Regola: per ogni 10 g di uovo usare ~36 g di olio (Peso uovo × 3.6 = g di olio)
 
 | <main>Uovo pastorizzato (g, senza guscio)</main> | Olio di riso (g) | Limone (g) | Aceto di mele (g) | Sale (g) | Pepe (g) |
 |---:|---:|---:|---:|---:|---:|
-| 30 | 109 | 4.4 | 2.3 | 0.72 | 0.12 |
 | 40 | 146 | 5.9 | 3.1 | 0.96 | 0.16 |
 | **50** | **182** | **7.2** | **4.0** | **1.20** | **0.20** |
 | 60 | 218 | 8.8 | 4.6 | 1.44 | 0.24 |
-| 75 | 273 | 11.0 | 5.9 | 1.80 | 0.30 |
-| 100 | 364 | 14.7 | 7.8 | 2.40 | 0.40 |
 
 > **Avviso di sicurezza:** la pastorizzazione delle uova non è assicurata da questa preparazione, anche con olio ad alta temperatura. Usa solo uova già pastorizzate secondo il protocollo della ricetta [uovo sous-vide](/recipes/uovo-sous-vide) (sezione 4). Il consumo è consigliato solo ad adulti in buona salute.
 
