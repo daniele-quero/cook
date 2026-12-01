@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "kind": "recipe_suggestion",
+  "date_bucket": "2026-12-01",
+  "submitted_at": "2026-12-01T19:05:52.342Z",
+  "user_request": "Gnocchi senza glutine fatti con zucca, farina di riso e fecola di patate (opzionale)",
+  "has_pii_risk": false,
+  "redaction_notes": null
+}
