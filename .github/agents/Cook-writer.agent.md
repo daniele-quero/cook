@@ -1,8 +1,8 @@
 ---
 name: gh/cook/writer
-description: "Use when: the mission is to synthesize a response and save it as a markdown file with a unique title, either as a recipe in webapp/recipes/ or as a technical guide in webapp/guides/. Gestisce anche la manutenzione/riscrittura in-place di ricette e guide esistenti secondo write.instructions.md"
+description: "Use when: creare o aggiornare una ricetta o guida Markdown, anche su incarico dell'orchestratore culinario o del signals-reviewer, a partire da contenuti e decisioni già forniti. Usa webapp/recipes/ o webapp/guides/ secondo il tipo; non sostituisce la validazione specialistica o l'approvazione richiesta."
 model: "GPT-5.6 Luna"
-tools: [apply_patch, create, edit, view, glob, grep, rg, search/codebase, ask_user, read, vscode/askQuestions, write, search]
+tools: [read, search, edit, search/codebase, ask_user, vscode/askQuestions]
 user-invocable: true
 ---
 <!-- Wrapper generato da scripts/sync-agent-wrappers.js; non modificare qui il comportamento. -->

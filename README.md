@@ -40,6 +40,11 @@ ruoli, delle responsabilità e del workflow non vive nei wrapper:
 - [`scripts/agent-registry.json`](scripts/agent-registry.json) definisce
   mapping di nomi, file, modelli, tool e deleghe.
 
+Le description nel registro aiutano a scegliere il ruolo adatto, distinguendo
+specialisti culinari, revisione dei chat-traces, sviluppo webapp e fasi ACE.
+Sono indicazioni procedurali per la selezione, non garantiscono da sole che
+una delega sia corretta o autorizzata.
+
 I wrapper in [`.github/agents/`](.github/agents/) e
 [`.claude/agents/`](.claude/agents/) sono generati esclusivamente da
 [`scripts/sync-agent-wrappers.js`](scripts/sync-agent-wrappers.js). Dopo ogni
@@ -51,10 +56,15 @@ point compatibili ma delegano entrambi allo stesso generatore. Non modificare
 mai a mano i wrapper per cambiare comportamento. Gli helper legacy in
 `scripts/lib/` non sono generatori alternativi e restano solo per compatibilità.
 
-Il mapping dei tool espone anche le API del runtime Agents di VS Code:
-`vscode/askQuestions` (con alias compatibile `ask_user`) per Copilot e
-`AskUserQuestion` per Claude; la lettura usa `view`/`read` su Copilot e `Read`
-su Claude. I wrapper webapp mantengono il modello ereditato dal model picker.
+I wrapper `.github/agents/` usano gli alias condivisi `read`, `search`, `edit`,
+`execute`, `agent` e `web` solo dove richiesti dal ruolo. Conservano i tool
+specifici necessari, fra cui `vscode/askQuestions` per Local e `ask_user` per
+Copilot; i tool di estensioni e MCP sono disponibili solo se presenti nella
+sessione. Le liste `agents:` limitano le deleghe nell'harness Local, ma non
+costituiscono un vincolo imposto dall'harness Copilot: lì il perimetro delle
+deleghe resta un'istruzione dell'agente. Per Claude si usano i tool del
+rispettivo runtime, incluso `AskUserQuestion`. I wrapper webapp mantengono il
+modello ereditato dal model picker.
 Il sync fallisce esplicitamente per sorgenti, nomi, deleghe o tool duplicati e
 non risolti. Per verificare la completezza esegui
 `node scripts/sync-agent-wrappers.js --check`, ripeti il sync senza modifiche,

@@ -1,8 +1,8 @@
 ---
 name: gh/cook/signals-reviewer
-description: "Use when: bisogna leggere i segnali (chat-traces) raccolti dalla webapp in webapp/recipes/chat-traces/, valutarli con i sub-agenti culinari opportuni, e decidere se usarli per modificare ricette esistenti o crearne di nuove ispirate ad esse"
+description: "Use when: rivedere esplicitamente i chat-traces editoriali in webapp/recipes/chat-traces/, valutare i segnali con gli specialisti culinari e decidere eventuali modifiche o nuove ricette, previa approvazione umana. Non analizza trace ACE né sostituisce reflector, curator o warden."
 model: "Claude Sonnet 5"
-tools: [bash, powershell, list_bash, list_powershell, read_bash, read_powershell, stop_bash, stop_powershell, write_bash, write_powershell, apply_patch, create, edit, view, list_agents, read_agent, task, ask_user, glob, grep, rg, search/codebase, read, write, search, execute, agent, vscode/askQuestions, read/terminalLastCommand]
+tools: [read, search, edit, execute, agent, search/codebase, read/terminalLastCommand, ask_user, vscode/askQuestions]
 agents: [gh/cook/chef, gh/cook/chemist, gh/cook/biosafety, gh/cook/physicist, gh/cook/writer]
 user-invocable: true
 ---
