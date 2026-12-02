@@ -2,7 +2,7 @@ import { expect, test, type Locator } from "@playwright/test";
 
 declare global {
   interface Window {
-    __scrollTimer?: ReturnType<typeof setInterval>;
+    __scrollTimer?: number;
   }
 }
 
