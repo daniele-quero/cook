@@ -183,6 +183,12 @@ Il contenuto viene renderizzato con `ReactMarkdown` e `remark-gfm`, comprese le 
 - Le istruzioni server-side richiedono cautela su sicurezza alimentare, conservazione, allergeni e cotture a bassa temperatura: il modello deve distinguere le informazioni presenti nella ricetta dalle indicazioni generali e dichiarare i limiti del contesto.
 - Alla chiusura della chat il client prova a sintetizzare i messaggi non ancora analizzati via `POST /api/complete`; in caso di errore, effettua fino a 3 retry aggiuntivi distanziati di 15 secondi e interrompe il ciclo al primo successo.
 
+### Proposte di nuove ricette
+
+La pagina `/suggerisci-ricetta` invia a `POST /api/recipe-suggestion` un testo di massimo 2.000 caratteri, dopo un consenso dedicato. Un controllo locale rifiuta le proposte nelle quali rileva indirizzi email o numeri telefonici, prima dell'invio al gateway AI; il modello verifica la pertinenza culinaria e segnala ulteriori possibili dati personali o riservati. Le proposte segnalate sono rifiutate senza essere scritte su GitHub. I controlli possono non individuare tutti i dati personali: il testo accettato viene salvato integralmente, senza anonimizzazione, in una PR del repository pubblico per la revisione umana.
+
+Il gateway richiede `AI_GATEWAY_URL` e `AI_GATEWAY_TOKEN`; il salvataggio richiede anche `GITHUB_CONTENT_PAT` e `GITHUB_CONTENT_REPO`. Una proposta viene dichiarata accettata solo dopo la creazione della PR. Per una proposta idonea, la configurazione mancante produce una risposta `503`; se la pubblicazione fallisce, la risposta è `502`.
+
 ### Chat-traces editoriali
 
 - Con la condivisione sessioni attiva, `POST /api/complete` puo scrivere JSON sotto [webapp/recipes/chat-traces/](webapp/recipes/chat-traces/) per trasformare le conversazioni in segnali editoriali riusabili.

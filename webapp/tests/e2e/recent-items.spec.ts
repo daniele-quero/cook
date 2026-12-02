@@ -1,16 +1,26 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const recipeSlug = "polpo-sous-vide";
 const recipeTitle = "Polpo sous-vide";
 const guideSlug = "risotto-tecnica-mantecatura";
 const guideTitle = "Risotto: tecnica e mantecatura";
 
+async function expectRecentOrder(page: Page, expected: string[]) {
+  await expect.poll(() => page.evaluate(() => {
+    const raw = window.localStorage.getItem("danio-cooks:recent-items");
+    const items: { kind: string; slug: string }[] = raw ? JSON.parse(raw) : [];
+    return items.map(({ kind, slug }) => `${kind}:${slug}`);
+  })).toEqual(expected);
+}
+
 test("visiting a recipe and a guide populates the Recenti section, most recent first", async ({ page }) => {
   await page.goto(`/recipes/${recipeSlug}`);
   await expect(page.getByRole("heading", { level: 1, name: recipeTitle })).toBeVisible();
+  await expectRecentOrder(page, [`recipe:${recipeSlug}`]);
 
   await page.goto(`/guides/${guideSlug}`);
   await expect(page.getByRole("heading", { level: 1, name: guideTitle })).toBeVisible();
+  await expectRecentOrder(page, [`guide:${guideSlug}`, `recipe:${recipeSlug}`]);
 
   await page.goto("/");
   const recentSection = page.locator("#recenti");
@@ -27,12 +37,15 @@ test("visiting a recipe and a guide populates the Recenti section, most recent f
 test("revisiting an already recent recipe moves it back to the top without duplicating it", async ({ page }) => {
   await page.goto(`/recipes/${recipeSlug}`);
   await expect(page.getByRole("heading", { level: 1, name: recipeTitle })).toBeVisible();
+  await expectRecentOrder(page, [`recipe:${recipeSlug}`]);
 
   await page.goto(`/guides/${guideSlug}`);
   await expect(page.getByRole("heading", { level: 1, name: guideTitle })).toBeVisible();
+  await expectRecentOrder(page, [`guide:${guideSlug}`, `recipe:${recipeSlug}`]);
 
   await page.goto(`/recipes/${recipeSlug}`);
   await expect(page.getByRole("heading", { level: 1, name: recipeTitle })).toBeVisible();
+  await expectRecentOrder(page, [`recipe:${recipeSlug}`, `guide:${guideSlug}`]);
 
   await page.goto("/");
   const recentSection = page.locator("#recenti");

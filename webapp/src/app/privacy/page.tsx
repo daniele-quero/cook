@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage eyebrow="Informazioni legali" title="Informativa privacy" updatedAt="12 agosto 2026">
+    <LegalPage eyebrow="Informazioni legali" title="Informativa privacy" updatedAt="29 novembre 2026">
       <p className="legal-notice"><strong>Da completare prima della pubblicazione commerciale:</strong> inserire nome e cognome o ragione sociale e indirizzo del titolare del trattamento.</p>
       <h2>Titolare e contatti</h2>
       <p>Il titolare del trattamento dei dati personali relativi a Danio Cooks e <strong>[nome e cognome o ragione sociale da inserire]</strong>. Per richieste su privacy, dati personali o assistenza puoi scrivere a <a href="mailto:danio.cooks.info@gmail.com">danio.cooks.info@gmail.com</a>.</p>
@@ -28,6 +28,11 @@ export default function PrivacyPage() {
       <p>Per individuare le domande ricorrenti a cui le ricette non permettono ancora di rispondere e per migliorarle, per impostazione predefinita condividiamo con un servizio di analisi il testo delle domande e delle risposte della sessione chat e lo slug della ricetta aperta. Non condividiamo per questa finalita l&apos;indirizzo IP, lo user-agent o altri identificativi diretti.</p>
       <p>Questo trattamento si basa sul legittimo interesse del titolare a migliorare i contenuti del sito e non sostituisce la conferma richiesta per usare la chat. Puoi opporti in qualsiasi momento disattivando la condivisione dall&apos;icona sempre visibile nell&apos;intestazione della chat: la scelta ha effetto immediato sulle sessioni successive a quella in corso.</p>
       <p>Se dall&apos;analisi non emerge alcun segnale utile, o se viene rilevato un possibile rischio per la privacy (ad esempio dati personali nel testo), l&apos;estratto non viene salvato da nessuna parte. Altrimenti, i segnali estratti — sintetizzati e anonimizzati, senza citazioni testuali della conversazione né riferimenti diretti alla sessione o all&apos;utente — vengono scritti in una cartella dedicata del repository pubblico di Danio Cooks su GitHub, per essere valutati manualmente dal team e usati per migliorare i contenuti delle ricette. Trattandosi di un repository pubblico, questi segnali sono potenzialmente visibili a chiunque: per questo il controllo anti dati-personali avviene sempre prima della scrittura, non a posteriori.</p>
+      <h2 id="suggerimenti-per-nuove-ricette">Suggerimenti per nuove ricette</h2>
+      <p>La funzione &quot;Proponi una ricetta&quot; è diversa dalla chat e dai segnali di feedback descritti sopra: il testo viene trattato integralmente, non sintetizzato né anonimizzato. Per usarla ti chiediamo un consenso esplicito e specifico, distinto da quello della chat.</p>
+      <p>Prima dell&apos;invio al gateway, un controllo automatico rifiuta i testi nei quali riconosce indirizzi email o numeri telefonici. Gli altri testi vengono inviati per intero al gateway AI, che verifica la pertinenza culinaria e segnala eventuali dati personali o riservati. Il gateway non genera una ricetta e non risponde nel merito.</p>
+      <p>Se il testo supera i controlli, viene salvato <strong>integralmente</strong> in una cartella dedicata del repository pubblico di Danio Cooks su GitHub, per una revisione manuale del team. Le proposte rifiutate non vengono scritte nel repository. Se il salvataggio non riesce, ricevi un messaggio di errore.</p>
+      <p>Non inserire dati personali, sanitari o riservati nella proposta: i controlli automatici possono non individuarli tutti e il testo accettato non viene anonimizzato prima della pubblicazione nel repository.</p>
       <h2>I tuoi diritti</h2>
       <p>Nei casi previsti dalla normativa puoi chiedere accesso, rettifica, cancellazione, limitazione, opposizione e portabilita dei dati, scrivendo a <a href="mailto:danio.cooks.info@gmail.com">danio.cooks.info@gmail.com</a>. Hai inoltre diritto di proporre reclamo al Garante per la protezione dei dati personali.</p>
       <h2>Modifiche</h2>

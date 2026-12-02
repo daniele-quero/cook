@@ -5,6 +5,7 @@ import { PwaRegistrar } from "@/components/pwa-registrar";
 import "./globals.css";
 import "./chat-consent.css";
 import "./legal.css";
+import "./recipe-suggestion.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-body",
