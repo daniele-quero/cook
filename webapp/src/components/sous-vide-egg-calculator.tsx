@@ -49,6 +49,13 @@ function tableMismatchMessage(errors: string[]) {
   return `Ricalcolo disattivato: la tabella dei profili non corrisponde al modello di calcolo. ${errors.join(" ")} Sono mostrati i tempi standard di tabella.`;
 }
 
+function formatIdList(ids: string[]) {
+  if (ids.length <= 1) {
+    return ids[0] ?? "";
+  }
+  return `${ids.slice(0, -1).join(", ")} e ${ids[ids.length - 1]}`;
+}
+
 export function SousVideEggCalculator({ table }: SousVideEggCalculatorProps) {
   const [weightInput, setWeightInput] = useState("60");
   const [initialTemperatureInput, setInitialTemperatureInput] = useState("3");
@@ -61,6 +68,12 @@ export function SousVideEggCalculator({ table }: SousVideEggCalculatorProps) {
   const calculationAvailable = messages.length === 0;
   const extrapolated = calculationAvailable && Boolean(weightGrams && (weightGrams < 50 || weightGrams > 70));
   const timeColumn = table.headers.findIndex((header) => /tempo/i.test(header));
+  const idColumn = table.headers.findIndex((header) => /^#$/.test(header));
+  // Rows the model cannot certify (table drift) are treated as not-pasteurizing, same fail-safe default as before.
+  const nonPasteurizingIds = profileTable.rows.filter((row) => !row.profile?.pasteurizesYolk).map((row) => row.id);
+  const yolkSafetyNotice = nonPasteurizingIds.length > 0
+    ? `⚠️ Il tuorlo non è pastorizzato nei profili ${formatIdList(nonPasteurizingIds)}, indipendentemente dal peso o dalla temperatura di partenza inseriti qui sopra.`
+    : undefined;
 
   return (
     <section className="egg-calculator" aria-labelledby="egg-calculator-title" data-testid="sous-vide-egg-calculator">
@@ -117,6 +130,11 @@ export function SousVideEggCalculator({ table }: SousVideEggCalculatorProps) {
           </p>
         )}
       </div>
+      {yolkSafetyNotice && (
+        <p className="egg-calculator-risk-notice" data-testid="egg-calculator-yolk-notice-top">
+          {yolkSafetyNotice}
+        </p>
+      )}
       <div className="table-scroll" tabIndex={0}>
         <table aria-label="Profili di cottura sous vide dell'uovo">
           <thead>
@@ -130,37 +148,35 @@ export function SousVideEggCalculator({ table }: SousVideEggCalculatorProps) {
               const recalculatedTime = calculationAvailable && profile && weightGrams !== undefined && initialTemperatureC !== undefined
                 ? formatTimeRange(recalculateProfileTimeRange(profile, weightGrams, initialTemperatureC))
                 : undefined;
-              // Rows the model cannot certify (table drift) keep the warning as well.
-              const showsProfileSafety = !profile?.pasteurizesYolk;
+              // The favourite row is marked (⭐) in another column of the same source row; mirror it on the index for quick scanning.
+              const isFavourite = row.some((cell) => cell.includes("⭐"));
 
               return (
-                <Fragment key={rowIndex}>
-                  <tr>
-                    {row.map((cell, columnIndex) => (
-                      <td
-                        key={columnIndex}
-                        data-testid={columnIndex === timeColumn ? `egg-profile-time-${id}` : undefined}
-                        data-time-source={columnIndex === timeColumn ? recalculatedTime ? "recalculated" : "standard" : undefined}
-                      >
-                        {columnIndex === timeColumn && recalculatedTime ? recalculatedTime : inlineMarkdown(cell)}
-                      </td>
-                    ))}
-                  </tr>
-                  {showsProfileSafety && (
-                    <tr className="egg-calculator-safety-row">
-                      <td colSpan={table.headers.length}>
-                        <p data-testid={`egg-profile-safety-${id}`}>
-                          ⚠️ In questo profilo il tuorlo NON è pastorizzato, indipendentemente dal peso o dalla temperatura di partenza inseriti.
-                        </p>
-                      </td>
-                    </tr>
-                  )}
-                </Fragment>
+                <tr key={rowIndex}>
+                  {row.map((cell, columnIndex) => (
+                    <td
+                      key={columnIndex}
+                      data-testid={columnIndex === timeColumn ? `egg-profile-time-${id}` : undefined}
+                      data-time-source={columnIndex === timeColumn ? recalculatedTime ? "recalculated" : "standard" : undefined}
+                    >
+                      {columnIndex === timeColumn && recalculatedTime
+                        ? recalculatedTime
+                        : columnIndex === idColumn && isFavourite
+                          ? <>{inlineMarkdown(cell)} <span aria-hidden="true">⭐</span></>
+                          : inlineMarkdown(cell)}
+                    </td>
+                  ))}
+                </tr>
               );
             })}
           </tbody>
         </table>
       </div>
+      {yolkSafetyNotice && (
+        <p className="egg-calculator-risk-notice" data-testid="egg-calculator-yolk-notice-bottom">
+          {yolkSafetyNotice}
+        </p>
+      )}
       <p className="egg-calculator-risk-notice">
         Soggetti a rischio (immunocompromessi, anziani, bambini, gravidanza): solo il profilo 1; i profili 2-5 solo con uova pastorizzate prima (57 °C × 75 min), indipendentemente dai parametri inseriti.
       </p>

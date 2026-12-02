@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function IstruzioniPage() {
   return (
-    <LegalPage eyebrow="Supporto" title="Istruzioni" updatedAt="29 novembre 2026">
+    <LegalPage eyebrow="Supporto" title="Istruzioni" updatedAt="2 dicembre 2026">
       <p>
         Questa pagina raccoglie il manuale pratico di Danio Cooks: come muoversi tra le pagine, usare il ricettario,
         leggere le ricette, sfruttare la ricerca e i tag, interagire con la chat AI e gestire i dati personali in modo
@@ -165,8 +165,9 @@ export default function IstruzioniPage() {
         con temperatura iniziale di 5 °C e tutti i tempi sono espressi in minuti:secondi. Inserisci peso dell&apos;uovo e
         temperatura iniziale: ogni profilo viene ricalcolato con una formula dedicata, ricavata da un modello termico a due
         strati (tuorlo e albume), che sposta la finestra di cottura senza cambiarne l&apos;ampiezza, così il profilo 4 ⭐
-        resta sempre con una finestra di 10 secondi. Il calcolo avviene solo nei limiti dichiarati: fuori dai limiti vengono
-        mostrati i tempi standard e un avviso. Sotto ogni profilo che non pastorizza il tuorlo compare un avviso dedicato; i
+        resta sempre con una finestra di 10 secondi; una stella compare anche accanto al numero della riga del profilo
+        preferito. Il calcolo avviene solo nei limiti dichiarati: fuori dai limiti vengono mostrati i tempi standard e un
+        avviso. Un avviso riepilogativo dei profili che non pastorizzano il tuorlo compare sopra e sotto la tabella; i
         profili 2-5 restano esclusi per i soggetti a rischio, salvo uova pastorizzate prima della cottura, indipendentemente
         dai parametri inseriti.
       </p>
