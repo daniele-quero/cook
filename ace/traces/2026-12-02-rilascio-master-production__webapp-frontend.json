@@ -1,0 +1,45 @@
+{
+  "task_id": "2026-12-02-rilascio-master-production",
+  "agent": "webapp-frontend",
+  "started_at": "2026-12-02T08:23:00Z",
+  "ended_at": "2026-12-02T09:00:30Z",
+  "request_summary": "Preparare il commit e la PR delle modifiche frontend per il rilascio su master, documentando il nuovo comportamento della tabella uova sous-vide e verificando i test end-to-end.",
+  "playbook_bullets_seen": [
+    "P-013",
+    "P-021"
+  ],
+  "playbook_bullets_cited": [
+    "P-013"
+  ],
+  "actions": [
+    {
+      "description": "Verificato che la suite Playwright completa falliva in modo intermittente mentre il test Recenti isolato e il test mirato del calcolatore uova passavano."
+    },
+    {
+      "description": "Aggiornata la pagina /istruzioni per documentare l'avviso consolidato sopra e sotto la tabella e la stella sulla riga preferita; aggiornata la data editoriale."
+    },
+    {
+      "description": "Eseguiti lint, build, 78 test unitari e 72 test e2e con un worker contro il server di produzione; tutti passati [P-013]."
+    },
+    {
+      "description": "Creato il commit frontend 26194b60b0ae9098aa645f160065c6be20c4474a, integrato origin/master con il merge commit 73e949cf95edfb6f0173aa8be0f1c49958412c3c e aperta la PR #95 verso master."
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "cook-auto",
+    "detail": "Modifiche documentate e committate; verifiche applicative riportate verdi e PR #95 aperta. GitHub segnala REVIEW_REQUIRED, quindi il merge non è stato eseguito. Esito auto-valutato subito dopo la risposta dell'agente, senza aver atteso un'eventuale reazione successiva dell'utente."
+  },
+  "notes": "Una sola trace copre le due invocazioni correlate di gh/webapp/frontend nella stessa sessione, invece di una trace per chiamata [P-016]. La suite e2e aveva avuto fallimenti intermittenti prima del rerun seriale con esito verde.",
+  "friction": [
+    {
+      "description": "Playwright ha fallito prima su Recenti e poi, in un rerun, sulla griglia dei tag; i test sospetti sono passati isolatamente e la suite completa è poi passata con un worker contro il server di produzione.",
+      "recovered": true
+    },
+    {
+      "description": "La PR #95 richiede una revisione umana; non è stato usato bypass amministrativo.",
+      "recovered": false
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-02T09:02:11.477Z"
+}
