@@ -12,14 +12,14 @@ Quando aggiungi un elemento cliccabile (es. thumbnail) accanto a un altro elemen
 tags: []
 provenance: source_trace_ids=[2026-08-09-thumbnail-cliccabile]; created_at=2026-08-09T13:00:00Z; created_by=reflector+curator; batch_id=2026-08-09-batch-4
 
-## P-013 — active — used:29 helped:14 hurt:0
+## P-013 — active — used:30 helped:14 hurt:0
 
 La suite Playwright e2e eseguita contro 'next dev'/Turbopack e' intrinsecamente incline a flakiness per due motivi ricorrenti, distinti dal codice della feature in lavorazione: (1) i worker paralleli di default possono produrre fallimenti non riconducibili alla modifica corrente — isola i test sospetti e, se persiste, rilancia con --workers=1 o contro 'next build && next start' prima di considerare la feature stessa difettosa; (2) 'page.addInitScript' per seedare localStorage prima della navigazione puo' essere silenziosamente sovrascritto da un ciclo di Fast Refresh che ri-esegue l'init script dopo che l'app ha gia' letto/ripulito lo storage — per seed di storage/TTL preferisci il pattern goto -> page.evaluate (scrivi lo storage) -> reload -> interagisci.
 
 tags: []
 provenance: source_trace_ids=[2026-08-12-chat-loading-throbber, 2026-08-12-chat-signals-followups]; created_at=2026-08-12T15:00:00Z; created_by=reflector+curator; batch_id=2026-08-12-batch-6
 
-## P-021 — active — used:3 helped:2 hurt:0
+## P-021 — active — used:4 helped:2 hurt:0
 
 Ogni comportamento visibile all'utente, nuovo o modificato (nuovo controllo interattivo, tooltip, navigazione, stato di caricamento/errore visibile, ecc.), deve essere documentato nella pagina webapp/src/app/istruzioni/page.tsx nella stessa PR/commit che introduce la modifica, aggiornando anche la data editoriale della pagina. Non basta implementare la feature e verificarla con Playwright: se /istruzioni non riflette il nuovo comportamento, il task non e' da considerarsi concluso.
 
